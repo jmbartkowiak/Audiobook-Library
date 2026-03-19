@@ -113,7 +113,6 @@ class StagingDB:
             """)
             self.conn.execute("CREATE INDEX IF NOT EXISTS idx_book_id ON files (book_id);")
             self.conn.execute("CREATE INDEX IF NOT EXISTS idx_processed ON files (processed);")
-            self.conn.execute("CREATE INDEX IF NOT EXISTS idx_processed_status ON files (processed, status);")
 
             # Create cache table for OpenLibrary results
             self.conn.execute("""
@@ -161,6 +160,8 @@ class StagingDB:
             ('status', 'TEXT DEFAULT \"pending\"'),
             ('error', 'TEXT')
         ])
+        with self.conn:
+            self.conn.execute("CREATE INDEX IF NOT EXISTS idx_processed_status ON files (processed, status);")
 
     def _add_missing_columns(self, table_name: str, columns_to_add: List[tuple]):
         """Helper to add missing columns to a specified table."""

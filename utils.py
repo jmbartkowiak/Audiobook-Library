@@ -293,8 +293,7 @@ def validate_config(cfg: dict) -> None:
     if ol_cfg.get("dump_url") not in expected_urls:
         print(
             f"Warning: openlibrary.dump_url should be one of {expected_urls}. "
-            f
-                  "Using mirror_db for lookups and sqlite_path for updates.", file=sys.stderr)
+            "Using mirror_db for lookups and sqlite_path for updates.", file=sys.stderr)
 
 @dataclass
 class RawMeta:
